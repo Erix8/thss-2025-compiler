@@ -39,6 +39,9 @@ std::any InterpreterVisitor::visitPrintStmt(CalculatorParser::PrintStmtContext *
     if (hasError)
         return std::any();
     int value = evaluateExpr(ctx->expr());
+    // 检查表达式求值是否出错
+    if (hasError)
+        return std::any();
     std::cout << value << std::endl;
     return std::any();
 }
@@ -64,6 +67,7 @@ std::any InterpreterVisitor::visitMulExpr(CalculatorParser::MulExprContext *ctx)
     {
         if (right == 0)
         {
+            hasError = true;
             // setError("Division by zero", ctx->getStart()->getLine());
             return std::any();
         }
@@ -73,6 +77,7 @@ std::any InterpreterVisitor::visitMulExpr(CalculatorParser::MulExprContext *ctx)
     {
         if (right == 0)
         {
+            hasError = true;
             // setError("Modulo by zero", ctx->getStart()->getLine());
             return std::any();
         }
@@ -127,12 +132,14 @@ int InterpreterVisitor::evaluateExpr(CalculatorParser::ExprContext *ctx)
     // 检查是否为空（可能是错误状态下的返回）
     if (!result.has_value())
     {
+        hasError = true;
         // setError("Expression evaluation returned no value", ctx->getStart()->getLine());
         return 0;
     }
     // 检查类型是否为int
     if (result.type() != typeid(int))
     {
+        hasError = true;
         // setError("Expression result is not an integer", ctx->getStart()->getLine());
         return 0;
     }

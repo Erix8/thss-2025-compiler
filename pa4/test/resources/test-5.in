@@ -1,0 +1,6 @@
+# 测试用例5：作用域内变量生命周期
+{
+    temp = 100;
+    print temp;  # 100
+}
+print temp;  # 错误：temp未定义

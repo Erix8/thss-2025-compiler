@@ -1,0 +1,5 @@
+num = 10;
+result = (num * 2 + 5) / 3;
+print result;  # 8 (25/3整除)
+remainder = (num + 7) % 4;
+print remainder;  # 1 (17%4)

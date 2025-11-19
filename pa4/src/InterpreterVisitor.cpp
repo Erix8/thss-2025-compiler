@@ -89,7 +89,7 @@ std::any InterpreterVisitor::visitLvalExpr(CalculatorParser::LvalExprContext *ct
     int value;
     if (!symbolTable.findSymbol(varName, value))
     {
-        setError("Undefined symbol: '" + varName + "'", ctx->getStart()->getLine());
+        setError("Undefined symbol '" + varName + "'", ctx->getStart()->getLine());
         return std::any();
     }
     return value;

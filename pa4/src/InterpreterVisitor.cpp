@@ -78,6 +78,7 @@ std::any InterpreterVisitor::visitMulExpr(CalculatorParser::MulExprContext *ctx)
         }
         return left % right;
     }
+    return 0; // 不应到达这里
 }
 
 std::any InterpreterVisitor::visitLvalExpr(CalculatorParser::LvalExprContext *ctx)
@@ -115,6 +116,7 @@ std::any InterpreterVisitor::visitPlusExpr(CalculatorParser::PlusExprContext *ct
     {
         return left - right;
     }
+    return 0; // 不应到达这里
 }
 
 int InterpreterVisitor::evaluateExpr(CalculatorParser::ExprContext *ctx)

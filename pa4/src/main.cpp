@@ -8,8 +8,10 @@
 
 using namespace antlr4;
 
-int main(int argc, const char *argv[]) {
-  if (argc < 2) {
+int main(int argc, const char *argv[])
+{
+  if (argc < 2)
+  {
     std::cerr << "Usage: interpreter <input-file>" << std::endl;
     return 1;
   }
@@ -24,6 +26,12 @@ int main(int argc, const char *argv[]) {
 
   tree::ParseTree *tree = parser.program();
 
-  // TODO: Create your visitor and interpret the parse tree
+  InterpreterVisitor visitor;
+  visitor.visit(tree);
+  if (visitor.encounteredError())
+  {
+    std::cout << visitor.getErrorMsg() << std::endl;
+    return 1;
+  }
   return 0;
 }

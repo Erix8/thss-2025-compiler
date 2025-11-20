@@ -6,7 +6,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 # 安装依赖
 RUN apt update && \
-    apt install -y build-essential cmake git pkg-config python3 openjdk-11-jdk curl && \
+    apt install -y build-essential cmake git pkg-config python3 openjdk-11-jdk curl clangd && \
     rm -rf /var/lib/apt/lists/*
 
 # 设置工作目录

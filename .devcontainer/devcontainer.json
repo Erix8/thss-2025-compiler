@@ -3,7 +3,7 @@
 {
     "name": "THSS Compiler PA",
     // 告诉 VS Code 使用我们已有的 docker-compose.yml 文件
-    "dockerComposeFile": "../infra/docker-compose.yml",
+    "dockerComposeFile": "../docker/docker-compose.yml",
     // 指定在 docker-compose.yml 中我们要连接的服务名称
     "service": "pa-env",
     // 指定在容器中工作的目录

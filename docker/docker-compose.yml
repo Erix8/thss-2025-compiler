@@ -1,7 +1,7 @@
 services:
   pa-env:
     build: . # 使用当前目录的 Dockerfile 构建镜像
-    container_name: pa
+    container_name: compiler-pa
     tty: true
     cap_add:
       - NET_ADMIN

@@ -7,4 +7,3 @@ services:
       - NET_ADMIN
     volumes:
       - ../:/root/thss-2025-compiler # 本地目录挂载到容器
-      - /Users/erix/.ssh:/root/.ssh:ro

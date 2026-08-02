@@ -1,63 +1,63 @@
 # thss-2025-compiler
 
-PA and Lab framework for Assembly and Compilation Principles 2025 Fall course of THSS.
+This repository contains my personal solutions to the course assignments (PA). The original framework code is from [Nboxff/thss-2025-compiler](https://github.com/Nboxff/thss-2025-compiler).
 
-本仓库为课程作业（PA）的个人解答，原始框架代码来自 [Nboxff/thss-2025-compiler](https://github.com/Nboxff/thss-2025-compiler)。
-
-## 项目结构
+## Project Structure
 
 ```
 .
-├── .devcontainer/          # VS Code Dev Container 配置（复用 docker/docker-compose.yml）
-├── docker/                 # Docker 开发环境（Dockerfile + docker-compose.yml）
-├── pa1/                    # PA1: 基于 ANTLR4 的词法分析器（SysY）
-├── pa2/                    # PA2: 手写词法分析器（DragonLexer，C++）
-├── pa3/                    # PA3: 代码格式化（基于 ANTLR4 的语法分析）
-├── pa4/                    # PA4: 程序解释器（符号表与语义分析，选做）
-├── pa5/                    # PA5: 汇编练习 I（1.asm / 2.asm / 3.asm）
-└── pa6/                    # PA6: 汇编练习 II（选做，仅完成第 2 题）
+├── .devcontainer/          # VS Code Dev Container configuration (reuses docker/docker-compose.yml)
+├── docker/                 # Docker development environment (Dockerfile + docker-compose.yml)
+├── pa1/                    # PA1: ANTLR4-based lexical analyzer (SysY)
+├── pa2/                    # PA2: Handwritten lexical analyzer (DragonLexer, C++)
+├── pa3/                    # PA3: Code formatting (ANTLR4-based syntax analysis)
+├── pa4/                    # PA4: Program interpreter (symbol table & semantic analysis, optional)
+├── pa5/                    # PA5: Assembly exercises I (1.asm / 2.asm / 3.asm)
+└── pa6/                    # PA6: Assembly exercises II (optional, only task 2 completed)
 ```
 
-## PA 作业内容
+## PA Assignment Details
 
-| PA | 内容 | 完成情况 |
-|----|------|----------|
-| [PA1](./pa1/PA1.md) | 基于 ANTLR4 编写 SysY 语言的词法分析器（g4 文件），识别关键字、标识符、整数常量、运算符及注释 | ✅ |
-| [PA2](./pa2/PA2.md) | 手写 C++ 词法分析器（DragonLexer），实现最长匹配与规则优先级 | ✅ |
-| [PA3](./pa3/PA3.md) | 基于 ANTLR4 的语法分析，实现 SysY 代码格式化工具（SysYFormatter，Visitor 模式） | ✅ |
-| [PA4](./pa4/PA4.md) | 程序解释器（符号表与语义分析），支持变量、整数运算、print 及错误检查（选做） | ✅ |
-| [PA5](./pa5/PA5.md) | 汇编练习 I：加减乘运算、变量字节数、数组字节数（masm32） | ✅ |
-| [PA6](./pa6/PA6.md) | 汇编练习 II：显示过程参数 / 字符串连接 / 低 8 位冒泡排序（选做） | ⚠️ 仅完成第 2 题（字符串连接） |
+| PA | Content | Status |
+|----|---------|--------|
+| [PA1](./pa1/README.md) | Write a SysY lexical analyzer (g4 file) using ANTLR4, recognizing keywords, identifiers, integer constants, operators, and comments | ✅ |
+| [PA2](./pa2/README.md) | Handwrite a C++ lexical analyzer (DragonLexer), implementing longest-match and rule priority | ✅ |
+| [PA3](./pa3/README.md) | ANTLR4-based syntax analysis, implementing a SysY code formatting tool (SysYFormatter, Visitor pattern) | ✅ |
+| [PA4](./pa4/README.md) | Program interpreter (symbol table & semantic analysis), supporting variables, integer arithmetic, print, and error checking (optional) | ✅ |
+| [PA5](./pa5/README.md) | Assembly exercises I: add/subtract/multiply, variable byte sizes, array byte size (masm32) | ✅ |
+| [PA6](./pa6/README.md) | Assembly exercises II: procedure parameters / string concatenation / low-8-bit bubble sort (optional) | ⚠️ Only task 2 completed (string concatenation) |
 
-> PA4、PA6 为选做作业。
+> PA4 and PA6 are optional assignments.
 
-## Docker 开发环境
+## Docker Development Environment
 
-项目配备了统一的 Docker 开发环境（基于 Ubuntu 22.04，预装 `build-essential`、`cmake`、`git`、`python3`、`openjdk-11`、`clangd` 等），可免去本机环境配置的麻烦。
+> **Note**: The Docker development environment (the `docker/` directory, `.devcontainer/`, and the instructions below) was set up by me personally to facilitate local development. It is **not** part of the original course framework code. Use it at your discretion.
 
-### 使用 docker-compose 启动
+The project includes a unified Docker development environment (based on Ubuntu 22.04, pre-installed with `build-essential`, `cmake`, `git`, `python3`, `openjdk-11`, `clangd`, etc.), which avoids the hassle of configuring the environment on your local machine.
+
+### Starting with docker-compose
 
 ```bash
-# 构建镜像并启动容器
+# Build the image and start the container
 docker compose -f docker/docker-compose.yml up -d --build
 
-# 进入容器
+# Enter the container
 docker attach compiler-pa
 ```
 
-进入容器后工作目录为 `/root/thss-2025-compiler`，该目录与宿主机项目根目录实时同步，本地修改代码后容器内即可直接编译。
+After entering the container, the working directory is `/root/thss-2025-compiler`, which is synced in real time with the project root on the host machine. After modifying code locally, you can compile directly inside the container.
 
-### 使用 VS Code Dev Container
+### Using the VS Code Dev Container
 
-项目根目录下的 `.devcontainer/devcontainer.json` 复用了 `docker/docker-compose.yml` 中的 `pa-env` 服务，并自动安装 C/C++、CMake 等 VS Code 扩展。在 VS Code 中打开项目后，按 `Cmd/Ctrl+Shift+P` 选择 **Dev Containers: Reopen in Container** 即可进入容器开发环境。
+The `.devcontainer/devcontainer.json` in the project root reuses the `pa-env` service from `docker/docker-compose.yml` and automatically installs VS Code extensions such as C/C++ and CMake. After opening the project in VS Code, press `Cmd/Ctrl+Shift+P` and select **Dev Containers: Reopen in Container** to enter the container development environment.
 
-### 常用命令
+### Common Commands
 
 ```bash
-# 停止容器
+# Stop the container
 docker compose -f docker/docker-compose.yml down
 
-# 重启容器（依赖已安装，无需重新构建）
+# Restart the container (dependencies are already installed; no need to rebuild)
 docker compose -f docker/docker-compose.yml up -d
 ```
 

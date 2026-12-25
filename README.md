@@ -13,14 +13,14 @@ Welcome! This repository collects my solutions to the **Assembly and Compilation
 | [PA5](./pa5/README.md) | Assembly basics: addition, multiplication, and variable / array sizes | [Tasks 1–3](./pa5/) |
 | [PA6](./pa6/README.md) | Assembly procedures: stack parameters, string concatenation, and low-byte bubble sort | [Task 2](./pa6/2.asm) only |
 
-PA4 and PA6 are optional assignments. **PA6 currently includes only Task 2**; Tasks 1 and 3 are not implemented. Each PA's README contains the full requirements and local instructions. 📚
+PA4 and PA6 are optional assignments. **PA6 currently includes only Task 2**; Tasks 1 and 3 are not implemented. Each PA's README provides a concise overview, build steps, and usage examples. 📚
 
 ## 🚀 Getting started
 
 Choose a PA and work from its directory. The assignments use two development environments:
 
 - **PA1–PA4 · Compiler tools:** Ubuntu 22.04 is the course's recommended environment. PA1 uses Java and ANTLR4; PA2–PA4 use C++17 and CMake, with Python 3 for helper scripts. The ANTLR 4.13.1 JAR is included in PA1, PA3, and PA4; PA3 and PA4 also bundle the C++ runtime.
-- **PA5–PA6 · Assembly:** Use Windows with MASM32 and a 32-bit build configuration. The solutions use `msvcrt.inc` / `msvcrt.lib` for C runtime output; see each PA's README for the tasks.
+- **PA5–PA6 · Assembly:** Use Windows and the [MASM32 SDK](https://www.masm32.com/download.htm) for 32-bit x86 programs. See the [setup below](#windows-assembly-setup); each PA includes command-line build examples.
 
 For the compiler assignments, install the common dependencies on Ubuntu:
 
@@ -40,6 +40,21 @@ make test
 ```
 
 PA2 and PA4 use the same CMake build commands in their own directories, producing `build/dragon_lexer` and `build/interpreter`. PA4 also provides `make test`. For PA3 and PA4, `make antlr` regenerates the lexer/parser code if you edit the grammar.
+
+### Windows assembly setup
+
+Install the MASM32 SDK on Windows; the examples assume `C:\masm32`. On macOS or Linux, use a Windows machine or a compatible Windows VM. Installers, course resource packs, VM images, and Visual Studio project files are not bundled in this repository.
+
+The [PA5](./pa5/README.md) and [PA6](./pa6/README.md) READMEs show builds with the SDK's `ml.exe` and `link.exe`. For **Visual Studio** debugging:
+
+1. Install the **Desktop development with C++** workload, create an empty C++ project, and select **Debug + Win32/x86**.
+2. Enable **Build Dependencies > Build Customizations > masm**, then add one task's `.asm` file. Each task has its own entry point, so build it in a separate project.
+3. Set **Microsoft Macro Assembler > General > Include Paths** to `C:\masm32\include`, and **Linker > General > Additional Library Directories** to `C:\masm32\lib`.
+4. Set **Linker > System > SubSystem** to **Console**. Apply settings to the configuration and platform you are building.
+
+The sources use `msvcrt.inc` / `msvcrt.lib` for C runtime output and do not require Irvine32. Run the executable from a terminal or set a breakpoint to view its output. If MASM reports invalid characters, check the source encoding; older toolchains may need a GB2312-encoded working copy for Chinese comments.
+
+Command-line options: [Microsoft MASM reference](https://learn.microsoft.com/en-us/cpp/assembler/masm/ml-and-ml64-command-line-reference).
 
 ## 🙌 Acknowledgments
 

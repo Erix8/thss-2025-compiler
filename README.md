@@ -1,28 +1,50 @@
-# 📑 Assembly and Compilation Principles - My PA Solutions
+# My Assembly and Compilation Coursework 🛠️
 
-This repository contains my personal solutions to the course assignments (PA). The original framework code is from [Nboxff/thss-2025-compiler](https://github.com/Nboxff/thss-2025-compiler).
+Welcome! This repository collects my solutions to the **Assembly and Compilation Principles** programming assignments: SysY lexers, a code formatter, a small interpreter, and x86 assembly exercises. From source text to tokens, syntax trees, and stack frames. ✨
 
-## 🗺️ Programming Assignments
+## 🗺️ Assignment map
 
-| PA# | Content |
-| --- | ------- |
-| [PA1](./pa1/README.md) | Write a SysY lexical analyzer (g4 file) using ANTLR4, recognizing keywords, identifiers, integer constants, operators, and comments |
-| [PA2](./pa2/README.md) | Handwrite a C++ lexical analyzer (DragonLexer), implementing longest-match and rule priority |
-| [PA3](./pa3/README.md) | ANTLR4-based syntax analysis, implementing a SysY code formatting tool (SysYFormatter, Visitor pattern) |
-| [PA4](./pa4/README.md) | Program interpreter (symbol table & semantic analysis), supporting variables, integer arithmetic, print, and error checking (**optional**) |
-| [PA5](./pa5/README.md) | Assembly exercises I: add/subtract/multiply, variable byte sizes, array byte size (masm32) |
-| [PA6](./pa6/README.md) | Assembly exercises II: procedure parameters / string concatenation / low-8-bit bubble sort (**optional**) |
+| PA# | Focus | Implementation |
+| --- | ----- | -------------- |
+| [PA1](./pa1/README.md) | ANTLR4 lexer: keywords, identifiers, integer constants, operators, and comments | [SysY grammar](./pa1/SysYLexer.g4) |
+| [PA2](./pa2/README.md) | Handwritten C++ lexer: longest match and rule priority | [DragonLexer](./pa2/src/DragonLexer.cpp) |
+| [PA3](./pa3/README.md) | SysY parsing and code formatting with the Visitor pattern | [SysYFormatter](./pa3/src/SysYFormatter.cpp) |
+| [PA4](./pa4/README.md) | Interpreter: scoped variables, integer arithmetic, printing, and error handling | [InterpreterVisitor](./pa4/src/InterpreterVisitor.cpp) |
+| [PA5](./pa5/README.md) | Assembly basics: addition, multiplication, and variable / array sizes | [Tasks 1–3](./pa5/) |
+| [PA6](./pa6/README.md) | Assembly procedures: stack parameters, string concatenation, and low-byte bubble sort | [Task 2](./pa6/2.asm) only |
 
-## 🏹 Development Environment
+PA4 and PA6 are optional assignments. **PA6 currently includes only Task 2**; Tasks 1 and 3 are not implemented. Each PA's README contains the full requirements and local instructions. 📚
 
-The compiler parts of assignments (PA1-PA4) were designed to run on Ubuntu 22.04, the following dependencies are recommended:
+## 🚀 Getting started
 
-``` bash
-sudo apt-get update && sudo apt-get upgrade
-sudo apt-get install build-essential cmake git pkg-config python3 openjdk-11-jdk curl clangd
+Choose a PA and work from its directory. The assignments use two development environments:
+
+- **PA1–PA4 · Compiler tools:** Ubuntu 22.04 is the course's recommended environment. PA1 uses Java and ANTLR4; PA2–PA4 use C++17 and CMake, with Python 3 for helper scripts. The ANTLR 4.13.1 JAR is included in PA1, PA3, and PA4; PA3 and PA4 also bundle the C++ runtime.
+- **PA5–PA6 · Assembly:** Use Windows with MASM32 and a 32-bit build configuration. The solutions use `msvcrt.inc` / `msvcrt.lib` for C runtime output; see each PA's README for the tasks.
+
+For the compiler assignments, install the common dependencies on Ubuntu:
+
+```bash
+sudo apt-get update
+sudo apt-get install build-essential cmake git pkg-config python3 openjdk-11-jdk curl
 ```
 
-For assembly parts (PA5-PA6), an **Windows environment and masm32 is required**, Irvine and Visual Studio are recommended for programming.
+Try the formatter first! From the repository root:
+
+```bash
+cd pa3
+cmake -S . -B build
+cmake --build build -j4
+./build/sysy_formatter test/resources/example.c
+make test
+```
+
+PA2 and PA4 use the same CMake build commands in their own directories, producing `build/dragon_lexer` and `build/interpreter`. PA4 also provides `make test`. For PA3 and PA4, `make antlr` regenerates the lexer/parser code if you edit the grammar.
+
+## 🙌 Acknowledgments
+
+- **Course materials and framework:** Thanks to the course team and [Nboxff/thss-2025-compiler](https://github.com/Nboxff/thss-2025-compiler) for the assignment materials and original framework. See the repository's [MIT license](./LICENSE).
+- **ANTLR4:** Thanks to the contributors behind the lexer/parser generator and the bundled C++ runtime used in these assignments.
 
 ## 📚 Academic integrity
 
